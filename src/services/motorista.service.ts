@@ -3,8 +3,12 @@ import { gerarHashSenha } from "../utils/senha";
 
 import {
     criarMotorista,
-    listarMotoristas
-} from "../repositories/motorista.repository"
+     listarMotoristas,
+      buscarMotoristaPorId,
+       associarVeiculo
+    } from "../repositories/motorista.repository"
+
+import { buscarVeiculoPorId} from "../repositories/veiculo.repository";
 
 interface CadastrarMotoristaInput {
     name: string;
@@ -13,7 +17,6 @@ interface CadastrarMotoristaInput {
     identificacao: string;
     telefone?: string;
 }
-
 
 export async function cadastrarMotorista(
     data: CadastrarMotoristaInput
@@ -35,7 +38,6 @@ export async function cadastrarMotorista(
         throw new AppError("A identificação do motorista é obrigatória.", 400);
     }
 
-
     const passwordHash = await gerarHashSenha(data.password);
 
     return await criarMotorista({
@@ -52,3 +54,46 @@ export async function buscarMotoristas() {
     const motoristas = await listarMotoristas();
     return motoristas;
 }
+
+export async function associarVeiculoService(
+    motoristaId: number,
+    veiculoId: number
+) {
+    if (
+        !Number.isInteger(motoristaId) ||
+        motoristaId <= 0 ||
+        !Number.isInteger(veiculoId) ||
+        veiculoId <= 0
+    ) {
+        throw new AppError("IDs inválidos.", 400);
+    }
+
+    const motorista = await buscarMotoristaPorId(motoristaId);
+
+    if (!motorista) {
+        throw new AppError("Motorista não encontrado.", 404);
+    }
+
+    const veiculo = await buscarVeiculoPorId(veiculoId);
+
+    if (!veiculo) {
+        throw new AppError("Veículo não encontrado.", 404);
+    }
+
+    if (motorista.veiculo_id !== null) {
+        throw new AppError(
+            "Este motorista já possui um veículo associado.",
+            409
+        );
+    }
+
+    if (veiculo.motorista !== null) {
+        throw new AppError(
+            "Este veículo já está associado a um motorista.",
+            409
+        );
+    }
+
+    return await associarVeiculo(motoristaId, veiculoId);
+}
+

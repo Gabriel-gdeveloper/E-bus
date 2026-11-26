@@ -17,29 +17,32 @@ model Pessoa {
   motorista     Motorista?
   administrador Administrador?
   responsavel   Responsavel?
-  aluno Aluno?
+  aluno         Aluno?
 }
 
 model Aluno {
-  id Int @id @default(autoincrement())
+  id        Int    @id @default(autoincrement())
   matricula String @unique
 
-  pessoa_id Int @unique
-  pessoa Pessoa @relation(fields: [pessoa_id], references: [id])
+  pessoa_id Int    @unique
+  pessoa    Pessoa @relation(fields: [pessoa_id], references: [id])
 
-  cidade_id Int 
-  cidade Cidade @relation(fields: [cidade_id], references: [id])
+  cidade_id Int
+  cidade    Cidade @relation(fields: [cidade_id], references: [id])
 
   responsaveis Responsavel[]
 }
 
-
 model Motorista {
-  id            Int     @id @default(autoincrement())
-  identificacao String  @unique
+  id            Int      @id @default(autoincrement())
+  identificacao String   @unique
   telefone      String?
-  pessoa_id     Int     @unique
-  pessoa        Pessoa  @relation(fields: [pessoa_id], references: [id])
+
+  pessoa_id     Int      @unique
+  pessoa        Pessoa   @relation(fields: [pessoa_id], references: [id])
+  
+  veiculo_id    Int?      @unique
+  veiculo       Veiculo? @relation(fields: [veiculo_id], references: [id])
 }
 
 model Administrador {
@@ -67,10 +70,18 @@ enum TipoPessoa {
 }
 
 model Cidade {
-  id Int @id @default(autoincrement())
-  nome String
-  uf String
+  id     Int     @id @default(autoincrement())
+  nome   String
+  uf     String
   alunos Aluno[]
 
-  @@unique([nome,uf])
+  @@unique([nome, uf])
+}
+
+model Veiculo {
+  id         Int        @id @default(autoincrement())
+  placa      String
+  modelo     String
+  capacidade Int
+  motorista  Motorista?
 }
