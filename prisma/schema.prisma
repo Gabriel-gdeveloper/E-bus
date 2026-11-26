@@ -34,15 +34,15 @@ model Aluno {
 }
 
 model Motorista {
-  id            Int      @id @default(autoincrement())
-  identificacao String   @unique
+  id            Int     @id @default(autoincrement())
+  identificacao String  @unique
   telefone      String?
 
-  pessoa_id     Int      @unique
-  pessoa        Pessoa   @relation(fields: [pessoa_id], references: [id])
-  
-  veiculo_id    Int?      @unique
-  veiculo       Veiculo? @relation(fields: [veiculo_id], references: [id])
+  pessoa_id Int    @unique
+  pessoa    Pessoa @relation(fields: [pessoa_id], references: [id])
+
+  veiculo_id Int?     @unique
+  veiculo    Veiculo? @relation(fields: [veiculo_id], references: [id])
 }
 
 model Administrador {
@@ -80,7 +80,7 @@ model Cidade {
 
 model Veiculo {
   id         Int        @id @default(autoincrement())
-  placa      String
+  placa      String     @unique
   modelo     String
   capacidade Int
   motorista  Motorista?

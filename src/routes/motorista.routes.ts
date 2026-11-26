@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { cadastrarMotoristaController, listarMotoristasController } from "../controllers/motorista.controller";
+import { cadastrarMotoristaController, listarMotoristasController, associarVeiculoController } from "../controllers/motorista.controller";
 
 const motoristaRoutes = Router();
 
@@ -10,7 +10,12 @@ motoristaRoutes.post(
 
 motoristaRoutes.get(
     "/",
-     listarMotoristasController)
+     listarMotoristasController
+    );
 
-     
+motoristaRoutes.post(
+    "/:id/veiculo",
+     associarVeiculoController
+    );
+
 export default motoristaRoutes;

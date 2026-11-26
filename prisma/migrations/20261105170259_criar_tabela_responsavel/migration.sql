@@ -1,4 +1,3 @@
-
 -- CreateTable
 CREATE TABLE "Responsavel" (
     "id" SERIAL NOT NULL,

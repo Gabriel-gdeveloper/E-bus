@@ -3,12 +3,12 @@ import { gerarHashSenha } from "../utils/senha";
 
 import {
     criarMotorista,
-     listarMotoristas,
-      buscarMotoristaPorId,
-       associarVeiculo
-    } from "../repositories/motorista.repository"
+    listarMotoristas,
+    buscarMotoristaPorId,
+    associarVeiculo
+} from "../repositories/motorista.repository"
 
-import { buscarVeiculoPorId} from "../repositories/veiculo.repository";
+import { buscarVeiculoPorId } from "../repositories/veiculo.repository";
 
 interface CadastrarMotoristaInput {
     name: string;
@@ -49,7 +49,7 @@ export async function cadastrarMotorista(
             ? { telefone: data.telefone }
             : {})
     });
-}   
+}
 export async function buscarMotoristas() {
     const motoristas = await listarMotoristas();
     return motoristas;
@@ -94,6 +94,18 @@ export async function associarVeiculoService(
         );
     }
 
-    return await associarVeiculo(motoristaId, veiculoId);
+    const resultado = await associarVeiculo(
+        motoristaId,
+        veiculoId
+    );
+
+    if (resultado.count === 0) {
+        throw new AppError(
+            "Não foi possível associar o veículo ao motorista.",
+            409
+        );
+    }
+
+    return resultado;
 }
 

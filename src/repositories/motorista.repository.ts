@@ -56,16 +56,13 @@ export async function associarVeiculo(
     motoristaId: number,
     veiculoId: number
 ) {
-    return await prisma.motorista.update({
+    return await prisma.motorista.updateMany({
         where: {
-            id: motoristaId
+            id: motoristaId,
+            veiculo_id: null
         },
         data: {
-            veiculo: {
-                connect: {
-                    id: veiculoId
-                }
-            }
+            veiculo_id: veiculoId
         }
     });
 }

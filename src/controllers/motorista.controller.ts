@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { cadastrarMotorista,buscarMotoristas } from "../services/motorista.service";
+import { cadastrarMotorista,buscarMotoristas, associarVeiculoService } from "../services/motorista.service";
 import { AppError } from "../utils/appError";
 
 
@@ -46,4 +46,22 @@ export async function listarMotoristasController(
     const motoristas = await buscarMotoristas();
 
     return res.status(200).json(motoristas);
+}
+
+export async function associarVeiculoController(
+    req: Request,
+    res: Response
+) {
+    const motoristaId = Number(req.params.id);
+    const { veiculo_id } = req.body ?? {};
+
+    if (typeof veiculo_id !== "number") {
+        throw new AppError("ID do veículo inválido.", 400);
+    }
+
+    await associarVeiculoService(motoristaId, veiculo_id);
+
+    return res.status(200).json({
+        message: "Veículo associado ao motorista com sucesso."
+    });
 }
