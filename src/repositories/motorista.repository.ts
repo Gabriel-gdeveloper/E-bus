@@ -66,3 +66,23 @@ export async function associarVeiculo(
         }
     });
 }
+
+export async function buscarVeiculoDoMotorista(motoristaId: number) {
+    return await prisma.motorista.findUnique({
+        where: {
+            id: motoristaId
+        },
+        select: {
+            id: true,
+            identificacao: true,
+            veiculo: {
+                select: {
+                    id: true,
+                    placa: true,
+                    modelo: true,
+                    capacidade: true
+                }
+            }
+        }
+    });
+}

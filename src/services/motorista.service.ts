@@ -5,7 +5,8 @@ import {
     criarMotorista,
     listarMotoristas,
     buscarMotoristaPorId,
-    associarVeiculo
+    associarVeiculo,
+    buscarVeiculoDoMotorista
 } from "../repositories/motorista.repository"
 
 import { buscarVeiculoPorId } from "../repositories/veiculo.repository";
@@ -109,3 +110,18 @@ export async function associarVeiculoService(
     return resultado;
 }
 
+export async function buscarVeiculoDoMotoristaService(
+    motoristaId: number
+) {
+    if (!Number.isInteger(motoristaId) || motoristaId <= 0) {
+        throw new AppError("ID do motorista inválido.", 400);
+    }
+
+    const motorista = await buscarVeiculoDoMotorista(motoristaId);
+
+    if (!motorista) {
+        throw new AppError("Motorista não encontrado.", 404);
+    }
+
+    return motorista;
+}

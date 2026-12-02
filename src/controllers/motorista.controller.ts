@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { cadastrarMotorista,buscarMotoristas, associarVeiculoService } from "../services/motorista.service";
+import { cadastrarMotorista,buscarMotoristas, associarVeiculoService, buscarVeiculoDoMotoristaService } from "../services/motorista.service";
 import { AppError } from "../utils/appError";
 
 
@@ -64,4 +64,15 @@ export async function associarVeiculoController(
     return res.status(200).json({
         message: "Veículo associado ao motorista com sucesso."
     });
+}
+
+export async function buscarVeiculoDoMotoristaController(
+  req: Request,
+  res: Response
+) {
+  const motoristaId = Number(req.params.id);
+
+  const motorista = await buscarVeiculoDoMotoristaService(motoristaId);
+
+  return res.status(200).json(motorista);
 }
