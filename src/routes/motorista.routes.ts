@@ -2,7 +2,8 @@ import { Router } from "express";
 import { cadastrarMotoristaController,
           listarMotoristasController,
            associarVeiculoController,
-            buscarVeiculoDoMotoristaController } from "../controllers/motorista.controller";
+            buscarVeiculoDoMotoristaController,
+                desvincularVeiculoController } from "../controllers/motorista.controller";
 
 const motoristaRoutes = Router();
 
@@ -21,6 +22,14 @@ motoristaRoutes.post(
      associarVeiculoController
     );
 
-motoristaRoutes.get("/:id/veiculo", buscarVeiculoDoMotoristaController);
+motoristaRoutes.get(
+    "/:id/veiculo",
+     buscarVeiculoDoMotoristaController
+    );
+
+motoristaRoutes.delete(
+  "/:id/veiculo",
+  desvincularVeiculoController
+);
 
 export default motoristaRoutes;

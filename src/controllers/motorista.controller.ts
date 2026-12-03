@@ -1,5 +1,9 @@
 import type { Request, Response } from "express";
-import { cadastrarMotorista,buscarMotoristas, associarVeiculoService, buscarVeiculoDoMotoristaService } from "../services/motorista.service";
+import { cadastrarMotorista,
+          buscarMotoristas,
+            associarVeiculoService,
+             buscarVeiculoDoMotoristaService,
+              desvincularVeiculoService } from "../services/motorista.service";
 import { AppError } from "../utils/appError";
 
 
@@ -75,4 +79,17 @@ export async function buscarVeiculoDoMotoristaController(
   const motorista = await buscarVeiculoDoMotoristaService(motoristaId);
 
   return res.status(200).json(motorista);
+}
+
+export async function desvincularVeiculoController(
+  req: Request,
+  res: Response
+) {
+  const motoristaId = Number(req.params.id);
+
+  await desvincularVeiculoService(motoristaId);
+
+  return res.status(200).json({
+    message: "Veículo desvinculado do motorista com sucesso."
+  });
 }

@@ -86,3 +86,15 @@ export async function buscarVeiculoDoMotorista(motoristaId: number) {
         }
     });
 }
+
+export async function desvincularVeiculo(motoristaId: number) {
+  return await prisma.motorista.updateMany({
+    where: {
+      id: motoristaId,
+      veiculo_id: { not: null }
+    },
+    data: {
+      veiculo_id: null
+    }
+  });
+}

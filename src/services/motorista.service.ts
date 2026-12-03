@@ -3,10 +3,11 @@ import { gerarHashSenha } from "../utils/senha";
 
 import {
     criarMotorista,
-    listarMotoristas,
-    buscarMotoristaPorId,
-    associarVeiculo,
-    buscarVeiculoDoMotorista
+     listarMotoristas,
+      buscarMotoristaPorId,
+       associarVeiculo,
+        buscarVeiculoDoMotorista,
+         desvincularVeiculo
 } from "../repositories/motorista.repository"
 
 import { buscarVeiculoPorId } from "../repositories/veiculo.repository";
@@ -124,4 +125,28 @@ export async function buscarVeiculoDoMotoristaService(
     }
 
     return motorista;
+}
+
+export async function desvincularVeiculoService(motoristaId: number) {
+  if (!Number.isInteger(motoristaId) || motoristaId <= 0) {
+    throw new AppError("ID do motorista inválido.", 400);
+  }
+
+  const motorista = await buscarMotoristaPorId(motoristaId);
+
+  if (!motorista) {
+    throw new AppError("Motorista não encontrado.", 404);
+  }
+
+  if (motorista.veiculo_id === null) {
+    throw new AppError("Este motorista não possui veículo associado.", 409);
+  }
+
+  const resultado = await desvincularVeiculo(motoristaId);
+
+  if (resultado.count === 0) {
+    throw new AppError("Não foi possível desvincular o veículo.", 409);
+  }
+
+  return resultado;
 }

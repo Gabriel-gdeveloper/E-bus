@@ -7,6 +7,13 @@ datasource db {
   provider = "postgresql"
 }
 
+enum TipoPessoa {
+  ADMINISTRADOR
+  MOTORISTA
+  ALUNO
+  RESPONSAVEL
+}
+
 model Pessoa {
   id       Int        @id @default(autoincrement())
   name     String
@@ -33,6 +40,16 @@ model Aluno {
   responsaveis Responsavel[]
 }
 
+model Responsavel {
+  id        Int     @id @default(autoincrement())
+  telefone  String?
+  pessoa_id Int     @unique
+
+  pessoa Pessoa @relation(fields: [pessoa_id], references: [id])
+
+  alunos Aluno[]
+}
+
 model Motorista {
   id            Int     @id @default(autoincrement())
   identificacao String  @unique
@@ -52,30 +69,28 @@ model Administrador {
   pessoa Pessoa @relation(fields: [pessoa_id], references: [id])
 }
 
-model Responsavel {
-  id        Int     @id @default(autoincrement())
-  telefone  String?
-  pessoa_id Int     @unique
 
-  pessoa Pessoa @relation(fields: [pessoa_id], references: [id])
-
-  alunos Aluno[]
-}
-
-enum TipoPessoa {
-  ADMINISTRADOR
-  MOTORISTA
-  ALUNO
-  RESPONSAVEL
-}
 
 model Cidade {
   id     Int     @id @default(autoincrement())
   nome   String
   uf     String
   alunos Aluno[]
+  escolas Escola[]
+  rotas Rota[]
 
   @@unique([nome, uf])
+}
+
+model Escola {
+  id Int @id @default(autoincrement())
+  identificacao String @unique
+  nome String
+  endereco String
+  rotas RotaEscola[]
+
+  cidade_id Int
+  cidade Cidade @relation(fields: [cidade_id],references: [id])
 }
 
 model Veiculo {
@@ -84,4 +99,30 @@ model Veiculo {
   modelo     String
   capacidade Int
   motorista  Motorista?
+  rotas Rota[]
+}
+
+model Rota {
+  id          Int    @id @default(autoincrement())
+  origem      String
+  destino     String
+  distancia_km Float?
+
+  cidade_id Int
+  cidade    Cidade @relation(fields: [cidade_id], references: [id])
+
+  veiculos Veiculo[]
+  escolas  RotaEscola[]
+}
+
+model RotaEscola {
+  rota_id   Int
+  escola_id Int
+  ordem     Int
+
+  rota   Rota   @relation(fields: [rota_id], references: [id])
+  escola Escola @relation(fields: [escola_id], references: [id])
+
+  @@id([rota_id, escola_id])
+  @@unique([rota_id, ordem])
 }
